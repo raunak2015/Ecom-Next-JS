@@ -30,20 +30,20 @@ export default function WishlistPage() {
   );
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-4xl">
-        <h1 className="mb-8 text-3xl font-bold text-gray-900">Wishlist</h1>
+    <main className="min-h-screen bg-[#FFFFFF] px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-[1200px]">
+        <h1 className="mb-6 text-3xl font-bold text-[#212121]">Wishlist</h1>
 
         {!hasHydrated ? (
-          <p className="rounded-lg border bg-white p-5 text-gray-600">
+          <p className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 text-[#666666] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
             Loading your wishlist...
           </p>
         ) : items.length === 0 ? (
-          <div className="rounded-xl border bg-white p-8 text-center">
-            <p className="text-lg text-gray-600">Your wishlist is empty.</p>
+          <div className="rounded-[16px] border border-[#F5F5F5] bg-[#F0F0F0] p-8 text-center shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
+            <p className="text-[18px] text-[#666666]">Your wishlist is empty.</p>
             <Link
               href="/products"
-              className="mt-5 inline-block rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+              className="mt-5 inline-flex h-[44px] items-center rounded-[2px] bg-[#2A55E5] px-6 text-[16px] font-normal text-[#FFFFFF] hover:bg-[#012FE2]"
             >
               Browse Products
             </Link>
@@ -53,11 +53,11 @@ export default function WishlistPage() {
             {items.map((item) => (
               <article
                 key={item.productId}
-                className="flex flex-col gap-4 rounded-xl border bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)] sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-4">
                   {item.image && (
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[12px] bg-[#F0F0F0]">
                       <Image
                         src={item.image}
                         alt={item.productName}
@@ -70,11 +70,11 @@ export default function WishlistPage() {
                   <div>
                     <Link
                       href={`/products/${item.productId}`}
-                      className="text-lg font-semibold text-gray-900 hover:text-blue-600"
+                      className="text-lg font-semibold text-[#212121] hover:text-[#2874F0]"
                     >
                       {item.productName}
                     </Link>
-                    <p className="mt-1 text-gray-600">
+                    <p className="mt-1 text-[16px] text-[#666666]">
                       ₹{item.price.toLocaleString("en-IN")}
                     </p>
                   </div>
@@ -92,14 +92,14 @@ export default function WishlistPage() {
                       });
                       removeFromWishlist(item.productId);
                     }}
-                    className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700"
+                    className="h-[40px] rounded-[2px] bg-[#2A55E5] px-4 text-[16px] font-normal text-[#FFFFFF] hover:bg-[#012FE2]"
                   >
                     Move to Cart
                   </button>
                   <button
                     type="button"
                     onClick={() => removeFromWishlist(item.productId)}
-                    className="rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-600 hover:bg-red-50"
+                    className="h-[40px] rounded-[2px] bg-[#F0F0F0] px-4 text-[14px] font-medium text-[#E83F01] hover:bg-[#F5F5F5]"
                   >
                     Remove
                   </button>

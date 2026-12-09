@@ -40,12 +40,12 @@ export default function ReviewForm({ productId }: Props) {
 
   return (
     <form onSubmit={submitReview} className="mt-5 space-y-4">
-      <label className="block text-sm font-medium text-gray-700">
+      <label className="block text-[12px] font-medium text-[#666666]">
         Rating
         <select
           value={rating}
           onChange={(event) => setRating(event.target.value)}
-          className="mt-1 block w-full rounded-lg border border-gray-300 bg-white p-3"
+          className="mt-1 block w-full rounded-[2px] border border-[#F0F0F0] bg-[#FFFFFF] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]"
         >
           <option value="5">5 - Excellent</option>
           <option value="4">4 - Good</option>
@@ -55,7 +55,7 @@ export default function ReviewForm({ productId }: Props) {
         </select>
       </label>
 
-      <label className="block text-sm font-medium text-gray-700">
+      <label className="block text-[12px] font-medium text-[#666666]">
         Your review
         <textarea
           value={text}
@@ -63,18 +63,18 @@ export default function ReviewForm({ productId }: Props) {
           maxLength={1000}
           required
           rows={4}
-          className="mt-1 block w-full rounded-lg border border-gray-300 p-3"
+          className="mt-1 block w-full rounded-[2px] border border-[#F0F0F0] bg-[#FFFFFF] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]"
         />
       </label>
 
       <button
         type="submit"
         disabled={isLoading}
-        className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+        className="h-[40px] rounded-[2px] bg-[#2A55E5] px-5 text-[16px] font-normal text-[#FFFFFF] hover:bg-[#012FE2] disabled:bg-[#C2C2C2]"
       >
         {isLoading ? "Saving..." : "Submit Review"}
       </button>
-      {message && <p className="text-sm text-red-600">{message}</p>}
+      {message && <p className="text-[12px] text-[#E83F01]">{message}</p>}
     </form>
   );
 }

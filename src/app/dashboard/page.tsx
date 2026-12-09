@@ -20,58 +20,58 @@ export default async function DashboardPage() {
     : "Welcome back!";
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 rounded-2xl bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+    <main className="min-h-screen bg-[#FFFFFF] px-4 py-10 text-[#333333] sm:px-6">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="flex flex-col gap-6 rounded-[16px] bg-[#F0F0F0] p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-[#2874F0]">
               ShopSphere
             </p>
-            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Dashboard</h1>
-            <p className="mt-2 text-slate-600">{welcomeMessage}</p>
+            <h1 className="mt-2 text-3xl font-bold text-[#212121] sm:text-4xl">Dashboard</h1>
+            <p className="mt-2 text-[16px] text-[#666666]">{welcomeMessage}</p>
           </div>
 
           <form action={logout}>
             <button
               type="submit"
-              className="w-full rounded-lg bg-slate-900 px-5 py-3 font-semibold text-white transition hover:bg-slate-700 sm:w-auto"
+              className="h-[40px] w-full rounded-[2px] bg-[#2A55E5] px-5 text-[16px] font-normal text-[#FFFFFF] hover:bg-[#012FE2] sm:w-auto"
             >
               Logout
             </button>
           </form>
         </div>
 
-        <section className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold">Your account</h2>
-            <p className="mt-2 text-slate-600">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
+            <h2 className="text-lg font-semibold text-[#212121]">Your account</h2>
+            <p className="mt-2 text-[16px] text-[#666666]">
               You are signed in and ready to shop.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold">Your orders</h2>
-            <p className="mt-2 text-slate-600">
+          <div className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
+            <h2 className="text-lg font-semibold text-[#212121]">Your orders</h2>
+            <p className="mt-2 text-[16px] text-[#666666]">
               Review your order history and delivery status.
             </p>
-            <Link href="/orders" className="mt-4 inline-block font-semibold text-blue-600 hover:underline">
+            <Link href="/orders" className="mt-4 inline-block font-medium text-[#2874F0] hover:text-[#012FE2]">
               View My Orders
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:col-span-2 lg:col-span-1">
+          <div className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)] sm:col-span-2 lg:col-span-1">
             {session.user?.role === "admin" ? (
               <>
-                <h2 className="text-lg font-semibold">Store administration</h2>
-                <p className="mt-2 text-slate-600">Manage products, orders, and store information.</p>
-                <Link href="/admin" className="mt-4 inline-block font-semibold text-blue-600 hover:underline">
+                <h2 className="text-lg font-semibold text-[#212121]">Store administration</h2>
+                <p className="mt-2 text-[16px] text-[#666666]">Manage products, orders, and store information.</p>
+                <Link href="/admin" className="mt-4 inline-block font-medium text-[#2874F0] hover:text-[#012FE2]">
                   Open Admin Dashboard
                 </Link>
               </>
             ) : (
               <>
-                <h2 className="text-lg font-semibold">Need help?</h2>
-                <p className="mt-2 text-slate-600">
+                <h2 className="text-lg font-semibold text-[#212121]">Need help?</h2>
+                <p className="mt-2 text-[16px] text-[#666666]">
                   Visit our store to browse the latest products.
                 </p>
               </>

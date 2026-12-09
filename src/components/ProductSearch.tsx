@@ -19,10 +19,15 @@ export type ProductItem = {
 type Props = {
   products: ProductItem[];
   initialCategory: string;
+  initialSearch?: string;
 };
 
-export default function ProductSearch({ products, initialCategory }: Props) {
-  const [searchText, setSearchText] = useState("");
+export default function ProductSearch({
+  products,
+  initialCategory,
+  initialSearch = "",
+}: Props) {
+  const [searchText, setSearchText] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortOption, setSortOption] = useState("default");
   const wishlistItems = useWishlistStore((state) => state.items);
@@ -68,11 +73,11 @@ export default function ProductSearch({ products, initialCategory }: Props) {
 
   return (
     <>
-      <div className="mb-6 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-6 grid gap-4 rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-4 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)] sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <label
             htmlFor="product-search"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-2 block text-[12px] font-semibold text-[#666666]"
           >
             Search products
           </label>
@@ -82,14 +87,14 @@ export default function ProductSearch({ products, initialCategory }: Props) {
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
             placeholder="Search by product name"
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+            className="w-full rounded-[2px] border border-[#F0F0F0] bg-[#FFFFFF] px-3 py-2.5 text-[16px] text-[#3D3D3D] placeholder-[#666666] outline-none focus:border-[#2874F0]"
           />
         </div>
 
         <div>
           <label
             htmlFor="product-category"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-2 block text-[12px] font-semibold text-[#666666]"
           >
             Category
           </label>
@@ -97,7 +102,7 @@ export default function ProductSearch({ products, initialCategory }: Props) {
             id="product-category"
             value={selectedCategory}
             onChange={(event) => setSelectedCategory(event.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+            className="w-full rounded-[2px] border border-[#F0F0F0] bg-[#FFFFFF] px-3 py-2.5 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]"
           >
             <option value="all">All categories</option>
             {categories.map((category) => (
@@ -111,7 +116,7 @@ export default function ProductSearch({ products, initialCategory }: Props) {
         <div>
           <label
             htmlFor="product-sort"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-2 block text-[12px] font-semibold text-[#666666]"
           >
             Sort Products
           </label>
@@ -119,7 +124,7 @@ export default function ProductSearch({ products, initialCategory }: Props) {
             id="product-sort"
             value={sortOption}
             onChange={(event) => setSortOption(event.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100"
+            className="w-full rounded-[2px] border border-[#F0F0F0] bg-[#FFFFFF] px-3 py-2.5 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]"
           >
             <option value="default">Default</option>
             <option value="price-low-high">Price: Low to High</option>
@@ -131,30 +136,30 @@ export default function ProductSearch({ products, initialCategory }: Props) {
       </div>
 
       {products.length === 0 ? (
-        <p className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600 shadow-sm">
+        <p className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-8 text-center text-[#666666] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
           No products are available right now.
         </p>
       ) : matchingProducts.length === 0 ? (
-        <p className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-600 shadow-sm">
+        <p className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-8 text-center text-[#666666] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
           No products found.
         </p>
       ) : (
         <>
-          <div className="mb-4 flex items-center justify-between text-sm text-slate-500">
+          <div className="mb-4 flex items-center justify-between text-[12px] text-[#666666]">
             <p>
-              Showing <span className="font-semibold text-slate-700">{sortedProducts.length}</span>{" "}
+              Showing <span className="font-semibold text-[#212121]">{sortedProducts.length}</span>{" "}
               {sortedProducts.length === 1 ? "product" : "products"}
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sortedProducts.map((product) => (
             <article
               key={product.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="flex flex-col overflow-hidden rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)] hover:shadow-md"
             >
               <Link
                 href={`/products/${product.id}`}
-                className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-slate-100 to-indigo-100"
+                className="relative flex h-48 items-center justify-center overflow-hidden bg-[#F0F0F0]"
               >
                 {product.image ? (
                   <Image
@@ -162,42 +167,42 @@ export default function ProductSearch({ products, initialCategory }: Props) {
                     alt={product.name}
                     fill
                     unoptimized
-                    className="object-cover transition duration-300 hover:scale-105"
+                    className="object-cover transition duration-150 hover:scale-105"
                   />
                 ) : (
-                  <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 text-3xl font-bold text-blue-700 shadow-sm">
+                  <span className="flex h-20 w-20 items-center justify-center rounded-[16px] bg-[#FFFFFF] text-3xl font-bold text-[#2874F0] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
                     {product.name.slice(0, 1).toUpperCase()}
                   </span>
                 )}
               </Link>
 
-              <div className="flex flex-1 flex-col p-5">
-                <p className="w-fit rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              <div className="flex flex-1 flex-col p-4">
+                <p className="w-fit rounded-[12px] bg-[#F0F0F0] px-3 py-1 text-[12px] font-medium text-[#2874F0]">
                   {product.category}
                 </p>
 
-                <h2 className="mt-3 text-xl font-bold text-slate-900">
+                <h2 className="mt-3 text-[18px] font-semibold text-[#212121]">
                   <Link
                     href={`/products/${product.id}`}
-                    className="hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className="hover:text-[#2874F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2874F0]"
                   >
                     {product.name}
                   </Link>
                 </h2>
 
-                <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-slate-600">
+                <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-[14px] leading-6 text-[#666666]">
                   {product.description}
                 </p>
 
-                <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className="text-xl font-bold text-slate-900">
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <span className="text-xl font-bold text-[#212121]">
                     ₹{product.price.toLocaleString("en-IN")}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                    className={`rounded-[12px] px-2.5 py-1 text-[12px] font-semibold ${
                       product.stock > 0
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-red-50 text-red-700"
+                        ? "bg-[#F0F0F0] text-[#2874F0]"
+                        : "bg-[#F0F0F0] text-[#E83F01]"
                     }`}
                   >
                     {product.stock > 0 ? "In Stock" : "Out of Stock"}
@@ -235,7 +240,7 @@ export default function ProductSearch({ products, initialCategory }: Props) {
                         });
                       }
                     }}
-                    className="mt-3 w-full rounded-xl border border-pink-200 px-5 py-2.5 font-semibold text-pink-700 hover:bg-pink-50"
+                    className="mt-2 w-full rounded-[2px] border border-[#F5F5F5] bg-[#F0F0F0] px-4 py-2.5 text-[14px] font-medium text-[#333333] hover:text-[#E83F01]"
                   >
                     {wishlistItems.some((item) => item.productId === product.id)
                       ? "♥ Saved to Wishlist"

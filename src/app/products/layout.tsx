@@ -31,28 +31,28 @@ export default function ProductsLayout({
   const priceRanges = ["Under ₹1,000", "₹1,000 - ₹5,000", "Above ₹5,000"];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-7">
-        <p className="text-sm font-semibold uppercase tracking-widest text-blue-700">
+    <section className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+      <div className="mb-6">
+        <p className="text-[12px] font-semibold uppercase tracking-widest text-[#2874F0]">
           ShopSphere collection
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#212121]">
           Our Products
         </h1>
-        <p className="mt-2 text-slate-600">
+        <p className="mt-2 text-[16px] text-[#666666]">
           Explore our latest collection.
         </p>
       </div>
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-        <aside className="w-full shrink-0 self-start rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24 lg:w-64">
-          <div className="mb-5">
-            <h2 className="text-lg font-bold text-slate-900">Browse & refine</h2>
-            <p className="mt-1 text-sm text-slate-500">Explore the collection</p>
+        <aside className="w-full shrink-0 self-start rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)] lg:sticky lg:top-24 lg:w-64">
+          <div className="mb-4">
+            <h2 className="text-lg font-bold text-[#212121]">Browse & refine</h2>
+            <p className="mt-1 text-[12px] text-[#666666]">Explore the collection</p>
           </div>
 
-          <div className="border-t border-slate-100 pt-5">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="border-t border-[#F5F5F5] pt-4">
+            <h3 className="mb-3 text-[12px] font-semibold uppercase tracking-wider text-[#666666]">
               Categories
             </h3>
             <div className="space-y-1">
@@ -60,16 +60,16 @@ export default function ProductsLayout({
                 <Link
                   key={category.name}
                   href={category.href}
-                  className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+                  className="group flex items-center justify-between rounded-[12px] px-3 py-2 text-[14px] font-normal text-[#333333] hover:bg-[#F0F0F0] hover:text-[#2874F0]"
                 >
                   <span className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-slate-300 group-hover:bg-blue-600"
+                      className="h-1.5 w-1.5 rounded-full bg-[#C2C2C2] group-hover:bg-[#2874F0]"
                     />
                     {category.name}
                   </span>
-                  <span aria-hidden="true" className="text-slate-400 group-hover:text-blue-500">
+                  <span aria-hidden="true" className="text-[#666666] group-hover:text-[#2874F0]">
                     →
                   </span>
                 </Link>
@@ -77,8 +77,8 @@ export default function ProductsLayout({
             </div>
           </div>
 
-          <div className="mt-5 border-t border-slate-100 pt-5">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="mt-4 border-t border-[#F5F5F5] pt-4">
+            <h3 className="mb-3 text-[12px] font-semibold uppercase tracking-wider text-[#666666]">
               Brands
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -86,7 +86,7 @@ export default function ProductsLayout({
                 <Link
                   key={brand.name}
                   href={brand.href}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                  className="rounded-[12px] border border-[#F5F5F5] bg-[#F0F0F0] px-3 py-1.5 text-[12px] font-medium text-[#333333] hover:text-[#2874F0]"
                 >
                   {brand.name}
                 </Link>
@@ -94,15 +94,15 @@ export default function ProductsLayout({
             </div>
           </div>
 
-          <div className="mt-5 border-t border-slate-100 pt-5">
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="mt-4 border-t border-[#F5F5F5] pt-4">
+            <h3 className="mb-3 text-[12px] font-semibold uppercase tracking-wider text-[#666666]">
               Price guide
             </h3>
             <div className="space-y-2">
               {priceRanges.map((priceRange) => (
                 <p
                   key={priceRange}
-                  className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600"
+                  className="rounded-[12px] bg-[#F0F0F0] px-3 py-2 text-[12px] text-[#333333]"
                 >
                   {priceRange}
                 </p>

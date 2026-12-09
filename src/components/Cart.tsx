@@ -34,18 +34,18 @@ export default function AddToCart({
   const isOutOfStock = stock <= 0;
 
   return (
-    <div className="mt-5">
+    <div className="mt-4">
       <button
         type="button"
         onClick={handleAddToCart}
         disabled={isOutOfStock}
-        className="w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+        className="h-[44px] w-full rounded-[2px] bg-[#2A55E5] px-5 text-[16px] font-normal text-[#FFFFFF] hover:bg-[#012FE2] disabled:cursor-not-allowed disabled:bg-[#C2C2C2] disabled:text-[#FFFFFF]"
       >
         {isOutOfStock ? "Out of Stock" : added ? "Added to Cart ✓" : "Add to Cart"}
       </button>
 
       {added && (
-        <p className="mt-3 rounded-lg bg-green-50 p-3 text-sm text-green-700">
+        <p className="mt-2 rounded-[12px] bg-[#F0F0F0] p-3 text-[12px] font-medium text-[#2874F0]">
           {productName} added successfully!
         </p>
       )}

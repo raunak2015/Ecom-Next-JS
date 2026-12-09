@@ -40,11 +40,11 @@ export default function ReturnRequestButton({ orderId }: Props) {
         type="button"
         onClick={requestReturn}
         disabled={isLoading}
-        className="rounded-lg border border-blue-300 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60"
+        className="h-[40px] rounded-[2px] border border-[#2874F0] bg-[#FFFFFF] px-4 text-[14px] font-medium text-[#2874F0] hover:bg-[#F0F0F0] disabled:cursor-not-allowed disabled:border-[#C2C2C2] disabled:text-[#C2C2C2]"
       >
         {isLoading ? "Requesting..." : "Request Return"}
       </button>
-      {message && <p className="mt-2 text-sm text-gray-600">{message}</p>}
+      {message && <p className="mt-2 text-[12px] text-[#666666]">{message}</p>}
     </div>
   );
 }

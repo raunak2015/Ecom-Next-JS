@@ -197,98 +197,98 @@ export default function AdminPanel({ products: initialProducts, orders: initialO
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {message && (
-        <p role="status" className="rounded-lg bg-blue-50 p-4 text-blue-800">
+        <p role="status" className="rounded-[12px] bg-[#F0F0F0] p-4 text-[#2874F0]">
           {message}
         </p>
       )}
 
-      <section className="rounded-xl border bg-white p-5">
-        <h2 className="text-xl font-bold text-gray-900">Add Product</h2>
+      <section className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-6 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
+        <h2 className="text-xl font-bold text-[#212121]">Add Product</h2>
         <form onSubmit={createProduct} className="mt-4 grid gap-4 sm:grid-cols-2">
-          <input required placeholder="Name" value={newProduct.name} onChange={(event) => setNewProduct({ ...newProduct, name: event.target.value })} className="rounded-lg border p-3" />
-          <input required type="number" min="0.01" step="0.01" placeholder="Price" value={newProduct.price} onChange={(event) => setNewProduct({ ...newProduct, price: event.target.value })} className="rounded-lg border p-3" />
-          <input required placeholder="Category" value={newProduct.category} onChange={(event) => setNewProduct({ ...newProduct, category: event.target.value })} className="rounded-lg border p-3" />
-          <input required type="number" min="0" step="1" placeholder="Stock" value={newProduct.stock} onChange={(event) => setNewProduct({ ...newProduct, stock: event.target.value })} className="rounded-lg border p-3" />
-          <input placeholder="Image URL or /images/products/..." value={newProduct.image} onChange={(event) => setNewProduct({ ...newProduct, image: event.target.value })} className="rounded-lg border p-3 sm:col-span-2" />
-          <textarea required placeholder="Description" value={newProduct.description} onChange={(event) => setNewProduct({ ...newProduct, description: event.target.value })} className="rounded-lg border p-3 sm:col-span-2" />
-          <button type="submit" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 sm:col-span-2 sm:justify-self-start">
+          <input required placeholder="Name" value={newProduct.name} onChange={(event) => setNewProduct({ ...newProduct, name: event.target.value })} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+          <input required type="number" min="0.01" step="0.01" placeholder="Price" value={newProduct.price} onChange={(event) => setNewProduct({ ...newProduct, price: event.target.value })} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+          <input required placeholder="Category" value={newProduct.category} onChange={(event) => setNewProduct({ ...newProduct, category: event.target.value })} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+          <input required type="number" min="0" step="1" placeholder="Stock" value={newProduct.stock} onChange={(event) => setNewProduct({ ...newProduct, stock: event.target.value })} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+          <input placeholder="Image URL or /images/products/..." value={newProduct.image} onChange={(event) => setNewProduct({ ...newProduct, image: event.target.value })} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0] sm:col-span-2" />
+          <textarea required placeholder="Description" value={newProduct.description} onChange={(event) => setNewProduct({ ...newProduct, description: event.target.value })} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0] sm:col-span-2" />
+          <button type="submit" className="h-[40px] rounded-[2px] bg-[#2A55E5] px-5 text-[16px] font-normal text-[#FFFFFF] hover:bg-[#012FE2] sm:col-span-2 sm:justify-self-start">
             Add Product
           </button>
         </form>
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-bold text-gray-900">Manage Products</h2>
+        <h2 className="mb-4 text-xl font-bold text-[#212121]">Manage Products</h2>
         <div className="space-y-4">
           {products.map((product) => (
-            <article key={product.id} className="rounded-xl border bg-white p-5">
+            <article key={product.id} className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
               <div className="grid gap-3 sm:grid-cols-2">
-                <input aria-label="Product name" value={product.name} onChange={(event) => updateProduct(product.id, "name", event.target.value)} className="rounded-lg border p-3" />
-                <input aria-label="Product price" type="number" min="0.01" step="0.01" value={product.price} onChange={(event) => updateProduct(product.id, "price", event.target.value)} className="rounded-lg border p-3" />
-                <input aria-label="Product category" value={product.category} onChange={(event) => updateProduct(product.id, "category", event.target.value)} className="rounded-lg border p-3" />
-                <input aria-label="Product stock" type="number" min="0" step="1" value={product.stock} onChange={(event) => updateProduct(product.id, "stock", event.target.value)} className="rounded-lg border p-3" />
-                <input aria-label="Product image" placeholder="Image URL or /images/products/..." value={product.image} onChange={(event) => updateProduct(product.id, "image", event.target.value)} className="rounded-lg border p-3 sm:col-span-2" />
-                <textarea aria-label="Product description" value={product.description} onChange={(event) => updateProduct(product.id, "description", event.target.value)} className="rounded-lg border p-3 sm:col-span-2" />
+                <input aria-label="Product name" value={product.name} onChange={(event) => updateProduct(product.id, "name", event.target.value)} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+                <input aria-label="Product price" type="number" min="0.01" step="0.01" value={product.price} onChange={(event) => updateProduct(product.id, "price", event.target.value)} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+                <input aria-label="Product category" value={product.category} onChange={(event) => updateProduct(product.id, "category", event.target.value)} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+                <input aria-label="Product stock" type="number" min="0" step="1" value={product.stock} onChange={(event) => updateProduct(product.id, "stock", event.target.value)} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]" />
+                <input aria-label="Product image" placeholder="Image URL or /images/products/..." value={product.image} onChange={(event) => updateProduct(product.id, "image", event.target.value)} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0] sm:col-span-2" />
+                <textarea aria-label="Product description" value={product.description} onChange={(event) => updateProduct(product.id, "description", event.target.value)} className="rounded-[2px] border border-[#F0F0F0] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0] sm:col-span-2" />
               </div>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <button type="button" onClick={() => saveProduct(product)} className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" onClick={() => saveProduct(product)} className="h-[40px] rounded-[2px] bg-[#2A55E5] px-4 text-[14px] font-normal text-[#FFFFFF] hover:bg-[#012FE2]">
                   Save Changes
                 </button>
-                <button type="button" onClick={() => deleteProduct(product.id)} className="rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-600 hover:bg-red-50">
+                <button type="button" onClick={() => deleteProduct(product.id)} className="h-[40px] rounded-[2px] bg-[#F0F0F0] px-4 text-[14px] font-medium text-[#E83F01] hover:bg-[#F5F5F5]">
                   Delete
                 </button>
               </div>
             </article>
           ))}
-          {products.length === 0 && <p className="rounded-lg border bg-white p-5 text-gray-600">No products available.</p>}
+          {products.length === 0 && <p className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 text-[#666666] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">No products available.</p>}
         </div>
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-bold text-gray-900">Manage Orders</h2>
+        <h2 className="mb-4 text-xl font-bold text-[#212121]">Manage Orders</h2>
         <div className="space-y-4">
           {orders.map((order) => (
-            <article key={order.id} className="rounded-xl border bg-white p-5">
+            <article key={order.id} className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">
               <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Order #{order.id.slice(-8)}</h3>
-                  <p className="text-sm text-gray-600">{order.customerName} · {new Date(order.createdAt).toLocaleDateString()}</p>
-                  <p className="text-sm text-gray-600">Phone: {order.customerPhone}</p>
-                  <p className="text-sm text-gray-600">Address: {order.deliveryAddress}</p>
+                  <h3 className="font-semibold text-[#212121]">Order #{order.id.slice(-8)}</h3>
+                  <p className="text-[12px] text-[#666666]">{order.customerName} · {new Date(order.createdAt).toLocaleDateString()}</p>
+                  <p className="text-[12px] text-[#666666]">Phone: {order.customerPhone}</p>
+                  <p className="text-[12px] text-[#666666]">Address: {order.deliveryAddress}</p>
                 </div>
-                <p className="font-semibold text-blue-700">{order.status}</p>
+                <p className="h-fit rounded-[12px] bg-[#F0F0F0] px-3 py-1 text-[12px] font-semibold text-[#2874F0]">{order.status}</p>
               </div>
-              <div className="mt-3 space-y-1 text-sm text-gray-700">
+              <div className="mt-3 space-y-1 text-[14px] text-[#333333]">
                 {order.items.map((item, index) => (
                   <p key={`${order.id}-${index}`}>{item.name} × {item.quantity}</p>
                 ))}
-                <p>₹{order.total.toLocaleString("en-IN")} · {order.paymentMethod} ({order.paymentStatus})</p>
+                <p className="font-semibold text-[#212121]">₹{order.total.toLocaleString("en-IN")} · {order.paymentMethod} ({order.paymentStatus})</p>
               </div>
               {getAvailableStatuses(order.status).length > 0 && (
                 <form
-                  className="mt-4 flex flex-col gap-3 sm:flex-row"
+                  className="mt-4 flex flex-col gap-2 sm:flex-row"
                   onSubmit={(event) => {
                     event.preventDefault();
                     const formData = new FormData(event.currentTarget);
                     void updateOrder(order.id, String(formData.get("status")));
                   }}
                 >
-                  <select name="status" defaultValue="" required className="rounded-lg border p-3">
+                  <select name="status" defaultValue="" required className="rounded-[2px] border border-[#F0F0F0] bg-[#FFFFFF] p-3 text-[16px] text-[#3D3D3D] outline-none focus:border-[#2874F0]">
                     <option value="" disabled>Choose a status</option>
                     {getAvailableStatuses(order.status).map((status) => (
                       <option key={status} value={status}>{status}</option>
                     ))}
                   </select>
-                  <button type="submit" className="rounded-lg border border-blue-300 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-50">
+                  <button type="submit" className="h-[44px] rounded-[2px] bg-[#2A55E5] px-4 text-[14px] font-normal text-[#FFFFFF] hover:bg-[#012FE2]">
                     Update Status
                   </button>
                 </form>
               )}
             </article>
           ))}
-          {orders.length === 0 && <p className="rounded-lg border bg-white p-5 text-gray-600">No orders available.</p>}
+          {orders.length === 0 && <p className="rounded-[16px] border border-[#F5F5F5] bg-[#FFFFFF] p-5 text-[#666666] shadow-[0_1px_4px_0_rgba(0,0,0,0.12)]">No orders available.</p>}
         </div>
       </section>
     </div>

@@ -7,12 +7,12 @@ export default function MainNav() {
   const pathname = usePathname();
 
   const activeClass =
-    "rounded-lg bg-sky-700 px-4 py-2 font-semibold text-white";
+    "rounded-[2px] bg-[#2A55E5] px-4 py-2 font-medium text-[#FFFFFF]";
   const normalClass =
-    "rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700";
+    "rounded-[2px] border border-[#F5F5F5] bg-[#FFFFFF] px-4 py-2 font-normal text-[#333333] hover:bg-[#F0F0F0] hover:text-[#2874F0]";
 
   return (
-    <nav aria-label="Main navigation" className="mb-10 flex flex-wrap justify-center gap-3">
+    <nav aria-label="Main navigation" className="mb-8 flex flex-wrap justify-center gap-2">
       <Link
         href="/"
         className={pathname === "/" ? activeClass : normalClass}
