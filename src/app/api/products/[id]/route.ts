@@ -3,17 +3,12 @@ import Product from "../../../../lib/model";
 import { productSchema } from "../../../../lib/validation/product";
 import { getSessionUser } from "@/lib/access";
 import mongoose from "mongoose";
+import { revalidatePath } from "next/cache";
 
 export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const user = await getSessionUser();
-
-    if (!user) {
-        return Response.json({ message: "Please sign in to view products." }, { status: 401 });
-    }
-
     try {
         await connectDB();
 
@@ -31,6 +26,10 @@ export async function GET(
                 { status: 404 }
             );
         }
+        revalidatePath("/products");
+        revalidatePath(`/products/${id}`);
+        revalidatePath("/admin");
+        revalidatePath("/admin/products");
 
         return Response.json({
             success: true,
@@ -64,7 +63,15 @@ export async function PUT(request: Request,{ params }: { params: Promise<{ id: s
             return Response.json({ message: "Invalid product ID" }, { status: 400 });
         }
 
-        const body = await request.json();
+        let body: unknown;
+        try {
+            body = await request.json();
+        } catch {
+            return Response.json(
+                { message: "Invalid request body" },
+                { status: 400 }
+            );
+        }
 
         const result = productSchema.safeParse(body);
 
@@ -87,6 +94,10 @@ export async function PUT(request: Request,{ params }: { params: Promise<{ id: s
                 { status: 404 }
             );
         }
+        revalidatePath("/products");
+        revalidatePath(`/products/${id}`);
+        revalidatePath("/admin");
+        revalidatePath("/admin/products");
 
         return Response.json({
             success: true,
@@ -132,6 +143,9 @@ export async function DELETE(
                 { status: 404 }
             );
         }
+        revalidatePath("/products");
+        revalidatePath("/admin");
+        revalidatePath("/admin/products");
 
         return Response.json({
             success: true,

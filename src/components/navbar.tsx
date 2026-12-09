@@ -4,7 +4,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-export default function Navbar({ isLoggedIn }: { isLoggedIn: boolean }) {
+export default function Navbar({
+  isLoggedIn,
+  isAdmin = false,
+  logoutButton,
+}: {
+  isLoggedIn: boolean;
+  isAdmin?: boolean;
+  logoutButton?: React.ReactNode;
+}) {
   const currentPath = usePathname();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -99,12 +107,21 @@ export default function Navbar({ isLoggedIn }: { isLoggedIn: boolean }) {
               >
                 My Orders
               </Link>
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className={currentPath.startsWith("/admin") ? activeClass : inactiveClass}
+                >
+                  Admin Panel
+                </Link>
+              )}
               <Link
                 href="/dashboard"
                 className="ml-1 inline-flex h-[40px] items-center rounded-[2px] bg-[#2A55E5] px-4 text-[14px] font-normal text-[#FFFFFF] hover:bg-[#012FE2]"
               >
                 Account
               </Link>
+              {logoutButton}
             </>
           ) : (
             <>

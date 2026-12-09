@@ -42,7 +42,13 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/");
+      if (email === "admin@gmail.com") {
+        router.push("/admin");
+        router.refresh();
+      } else {
+        router.push("/");
+        router.refresh();
+      }
     } catch {
       setErrorMessage("Login failed. Please try again.");
       setIsLoading(false);

@@ -5,6 +5,31 @@ import Product from "@/lib/model";
 import Review from "@/lib/review";
 import { reviewSchema } from "@/lib/validation/review";
 import mongoose from "mongoose";
+import { revalidatePath } from "next/cache";
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  if (!mongoose.isValidObjectId(id)) {
+    return Response.json({ message: "Invalid product ID." }, { status: 400 });
+  }
+
+  try {
+    await connectDB();
+    const reviews = await Review.find({ product: id })
+      .populate("user", "name")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return Response.json({ success: true, reviews });
+  } catch (error) {
+    console.error("Could not load reviews:", error);
+    return Response.json({ message: "Could not load reviews." }, { status: 500 });
+  }
+}
 
 export async function POST(
   request: Request,
@@ -63,6 +88,8 @@ export async function POST(
       rating: result.data.rating,
       text: result.data.text,
     });
+    revalidatePath(`/products/${id}`);
+    revalidatePath("/admin/reviews");
 
     return Response.json(
       { message: "Your review has been saved.", id: review._id.toString() },

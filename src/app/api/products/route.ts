@@ -2,14 +2,9 @@ import connectDB from "@/lib/mongodb";
 import Product from "../../../lib/model";
 import { productSchema } from "../../../lib/validation/product";
 import { getSessionUser } from "@/lib/access";
+import { revalidatePath } from "next/cache";
 
 export async function GET() {
-    const user = await getSessionUser();
-
-    if (!user) {
-        return Response.json({ message: "Please sign in to view products." }, { status: 401 });
-    }
-
     try {
         await connectDB();
 
@@ -40,9 +35,15 @@ export async function POST(request: Request) {
             return Response.json({ message: "Admin access required" }, { status: 403 });
         }
 
-        await connectDB();
-
-        const body = await request.json();
+        let body: unknown;
+        try {
+            body = await request.json();
+        } catch {
+            return Response.json(
+                { success: false, message: "Invalid request body" },
+                { status: 400 }
+            );
+        }
 
         const result = productSchema.safeParse(body);
 
@@ -56,7 +57,11 @@ export async function POST(request: Request) {
             );
         }
 
+        await connectDB();
         const product = await Product.create(result.data);
+        revalidatePath("/products");
+        revalidatePath("/admin");
+        revalidatePath("/admin/products");
 
         return Response.json(
             {

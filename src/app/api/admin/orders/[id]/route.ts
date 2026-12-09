@@ -4,6 +4,7 @@ import Order from "@/lib/order";
 import Product from "@/lib/model";
 import Revenue from "@/lib/revenue";
 import mongoose from "mongoose";
+import { revalidatePath } from "next/cache";
 
 type OrderStatus =
   | "Pending"
@@ -137,6 +138,9 @@ export async function PATCH(
           );
         }
       });
+      revalidatePath("/admin");
+      revalidatePath("/admin/orders");
+      revalidatePath("/orders");
     } finally {
       await dbSession.endSession();
     }
