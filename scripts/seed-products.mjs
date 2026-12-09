@@ -8,6 +8,7 @@ const products = [
     price: 8999,
     category: "Electronics",
     description: "A compact digital camera with a nostalgic look and simple controls.",
+    image: "/images/products/retro-digital-camera.jpg",
     stock: 0,
   },
   {
@@ -15,6 +16,7 @@ const products = [
     price: 3499,
     category: "Electronics",
     description: "Comfortable wireless headphones with clear sound and active noise cancellation.",
+    image: "/images/products/wireless-headphones.jpg",
     stock: 10,
   },
   {
@@ -22,6 +24,7 @@ const products = [
     price: 1299,
     category: "Clothing",
     description: "A breathable, relaxed-fit linen shirt for warm days and easy layering.",
+    image: "/images/products/linen-everyday-shirt.jpg",
     stock: 10,
   },
   {
@@ -29,6 +32,7 @@ const products = [
     price: 1899,
     category: "Clothing",
     description: "A soft cotton-blend hoodie with a practical fit for everyday wear.",
+    image: "/images/products/classic-cotton-hoodie.jpg",
     stock: 10,
   },
   {
@@ -36,6 +40,7 @@ const products = [
     price: 799,
     category: "Accessories",
     description: "A slim wallet with essential card slots and a clean, timeless design.",
+    image: "/images/products/minimalist-leather-wallet.jpg",
     stock: 10,
   },
   {
@@ -43,6 +48,7 @@ const products = [
     price: 599,
     category: "Accessories",
     description: "A reusable insulated bottle designed to keep drinks at a steady temperature.",
+    image: "/images/products/stainless-steel-water-bottle.jpg",
     stock: 10,
   },
   {
@@ -50,6 +56,7 @@ const products = [
     price: 1499,
     category: "Home & Kitchen",
     description: "A ceramic dripper and matching mug for a simple, balanced coffee routine.",
+    image: "/images/products/ceramic-coffee-set.jpg",
     stock: 10,
   },
   {
@@ -57,6 +64,7 @@ const products = [
     price: 2199,
     category: "Home & Kitchen",
     description: "A cozy knit throw that adds a warm layer to sofas, chairs, and beds.",
+    image: "/images/products/soft-knit-throw-blanket.jpg",
     stock: 10,
   },
   {
@@ -64,6 +72,7 @@ const products = [
     price: 899,
     category: "Books",
     description: "An approachable collection of recipes and techniques for home cooks.",
+    image: "/images/products/everyday-cooking-book.jpg",
     stock: 10,
   },
   {
@@ -71,6 +80,7 @@ const products = [
     price: 749,
     category: "Books",
     description: "A richly illustrated introduction to planets, stars, and the wider universe.",
+    image: "/images/products/atlas-of-space-book.jpg",
     stock: 10,
   },
   {
@@ -78,6 +88,7 @@ const products = [
     price: 699,
     category: "Sports & Outdoors",
     description: "A versatile set of resistance bands for strength and mobility workouts.",
+    image: "/images/products/resistance-band-set.jpg",
     stock: 10,
   },
   {
@@ -85,6 +96,7 @@ const products = [
     price: 1599,
     category: "Sports & Outdoors",
     description: "A supportive, easy-to-store mat for stretching, yoga, and floor exercises.",
+    image: "/images/products/foldable-exercise-mat.jpg",
     stock: 10,
   },
 ];
@@ -95,6 +107,7 @@ const productSchema = new mongoose.Schema(
     price: { type: Number, required: true },
     category: { type: String, required: true },
     description: { type: String, required: true },
+    image: { type: String, default: "" },
     stock: { type: Number, required: true, default: 0 },
   },
   { timestamps: true }

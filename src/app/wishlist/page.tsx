@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import useCartStore from "@/lib/cartStore";
@@ -54,16 +55,29 @@ export default function WishlistPage() {
                 key={item.productId}
                 className="flex flex-col gap-4 rounded-xl border bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div>
-                  <Link
-                    href={`/products/${item.productId}`}
-                    className="text-lg font-semibold text-gray-900 hover:text-blue-600"
-                  >
-                    {item.productName}
-                  </Link>
-                  <p className="mt-1 text-gray-600">
-                    ₹{item.price.toLocaleString("en-IN")}
-                  </p>
+                <div className="flex items-center gap-4">
+                  {item.image && (
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                      <Image
+                        src={item.image}
+                        alt={item.productName}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <Link
+                      href={`/products/${item.productId}`}
+                      className="text-lg font-semibold text-gray-900 hover:text-blue-600"
+                    >
+                      {item.productName}
+                    </Link>
+                    <p className="mt-1 text-gray-600">
+                      ₹{item.price.toLocaleString("en-IN")}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2 sm:flex-row">
@@ -74,6 +88,7 @@ export default function WishlistPage() {
                         productId: item.productId,
                         productName: item.productName,
                         price: item.price,
+                        image: item.image,
                       });
                       removeFromWishlist(item.productId);
                     }}

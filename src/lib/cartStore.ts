@@ -5,6 +5,7 @@ type CartItem = {
   productId: string;
   productName: string;
   price: number;
+  image?: string;
   quantity: number;
 };
 
@@ -12,6 +13,7 @@ type ProductToAdd = {
   productId: string;
   productName: string;
   price: number;
+  image?: string;
 };
 
 type CartStore = {

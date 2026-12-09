@@ -23,6 +23,10 @@ const ProductSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        image: {
+            type: String,
+            default: "",
+        },
         stock: {
             type: Number,
             required: true,

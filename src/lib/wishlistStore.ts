@@ -5,6 +5,7 @@ type WishlistItem = {
   productId: string;
   productName: string;
   price: number;
+  image?: string;
 };
 
 type WishlistStore = {

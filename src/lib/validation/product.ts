@@ -5,5 +5,6 @@ export const productSchema = z.object({
     price: z.number().positive(),
     category: z.string().min(1),
     description: z.string().min(1),
+    image: z.string().trim().optional().default(""),
     stock: z.number().min(0),
 });

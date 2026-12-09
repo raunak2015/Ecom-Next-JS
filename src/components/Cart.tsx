@@ -8,6 +8,7 @@ type Props = {
   productId: string;
   productName: string;
   price: number;
+  image?: string;
   stock: number;
 };
 
@@ -15,6 +16,7 @@ export default function AddToCart({
   productId,
   productName,
   price,
+  image,
   stock,
 }: Props) {
   const [added, setAdded] = useState(false);
@@ -25,7 +27,7 @@ export default function AddToCart({
       return;
     }
 
-    addToCart({ productId, productName, price });
+    addToCart({ productId, productName, price, image });
     setAdded(true);
   }
 

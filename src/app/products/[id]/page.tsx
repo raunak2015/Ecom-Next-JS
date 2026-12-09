@@ -7,6 +7,7 @@ import Product from "@/lib/model";
 import Order from "@/lib/order";
 import Review from "@/lib/review";
 import mongoose from "mongoose";
+import Image from "next/image";
 import Link from "next/link";
 
 type ProductReview = {
@@ -113,8 +114,18 @@ export default async function ProductDetailsPage({ params, searchParams }: Props
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-        <div className="bg-gray-100 rounded-xl h-96 flex items-center justify-center">
-          <span className="text-7xl">📱</span>
+        <div className="relative bg-gray-100 rounded-xl h-96 overflow-hidden flex items-center justify-center">
+          {product.image ? (
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              unoptimized
+              className="object-cover"
+            />
+          ) : (
+            <span className="text-7xl">🛍️</span>
+          )}
         </div>
 
         <div>
@@ -151,6 +162,7 @@ export default async function ProductDetailsPage({ params, searchParams }: Props
             productId={product._id.toString()}
             productName={product.name}
             price={product.price}
+            image={product.image || ""}
             stock={product.stock}
           />
 

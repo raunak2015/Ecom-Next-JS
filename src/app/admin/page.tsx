@@ -13,6 +13,7 @@ type AdminProduct = {
   price: number;
   category: string;
   description: string;
+  image: string;
   stock: number;
 };
 
@@ -68,7 +69,7 @@ export default async function AdminPage() {
           { $match: { status: "Recorded" } },
           { $group: { _id: null, total: { $sum: "$amount" } } },
         ]),
-        Product.find().select("name price category description stock").lean(),
+        Product.find().select("name price category description image stock").lean(),
         Order.find().sort({ createdAt: -1 }).lean(),
       ]);
 
@@ -78,6 +79,7 @@ export default async function AdminPage() {
       price: product.price,
       category: product.category,
       description: product.description,
+      image: product.image || "",
       stock: product.stock,
     }));
 

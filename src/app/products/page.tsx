@@ -25,6 +25,7 @@ export default async function ProductsPage({ searchParams }: Props) {
       price: product.price,
       category: product.category,
       description: product.description,
+      image: product.image || "",
       stock: product.stock,
     }));
   } catch (error) {

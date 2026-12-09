@@ -8,6 +8,7 @@ type Product = {
   price: number;
   category: string;
   description: string;
+  image: string;
   stock: number;
 };
 
@@ -60,6 +61,7 @@ const emptyProduct = {
   price: "",
   category: "",
   description: "",
+  image: "",
   stock: "",
 };
 
@@ -121,6 +123,7 @@ export default function AdminPanel({ products: initialProducts, orders: initialO
           price: product.price,
           category: product.category,
           description: product.description,
+          image: product.image,
           stock: product.stock,
         }),
       });
@@ -208,6 +211,7 @@ export default function AdminPanel({ products: initialProducts, orders: initialO
           <input required type="number" min="0.01" step="0.01" placeholder="Price" value={newProduct.price} onChange={(event) => setNewProduct({ ...newProduct, price: event.target.value })} className="rounded-lg border p-3" />
           <input required placeholder="Category" value={newProduct.category} onChange={(event) => setNewProduct({ ...newProduct, category: event.target.value })} className="rounded-lg border p-3" />
           <input required type="number" min="0" step="1" placeholder="Stock" value={newProduct.stock} onChange={(event) => setNewProduct({ ...newProduct, stock: event.target.value })} className="rounded-lg border p-3" />
+          <input placeholder="Image URL or /images/products/..." value={newProduct.image} onChange={(event) => setNewProduct({ ...newProduct, image: event.target.value })} className="rounded-lg border p-3 sm:col-span-2" />
           <textarea required placeholder="Description" value={newProduct.description} onChange={(event) => setNewProduct({ ...newProduct, description: event.target.value })} className="rounded-lg border p-3 sm:col-span-2" />
           <button type="submit" className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 sm:col-span-2 sm:justify-self-start">
             Add Product
@@ -225,6 +229,7 @@ export default function AdminPanel({ products: initialProducts, orders: initialO
                 <input aria-label="Product price" type="number" min="0.01" step="0.01" value={product.price} onChange={(event) => updateProduct(product.id, "price", event.target.value)} className="rounded-lg border p-3" />
                 <input aria-label="Product category" value={product.category} onChange={(event) => updateProduct(product.id, "category", event.target.value)} className="rounded-lg border p-3" />
                 <input aria-label="Product stock" type="number" min="0" step="1" value={product.stock} onChange={(event) => updateProduct(product.id, "stock", event.target.value)} className="rounded-lg border p-3" />
+                <input aria-label="Product image" placeholder="Image URL or /images/products/..." value={product.image} onChange={(event) => updateProduct(product.id, "image", event.target.value)} className="rounded-lg border p-3 sm:col-span-2" />
                 <textarea aria-label="Product description" value={product.description} onChange={(event) => updateProduct(product.id, "description", event.target.value)} className="rounded-lg border p-3 sm:col-span-2" />
               </div>
               <div className="mt-4 flex flex-wrap gap-3">

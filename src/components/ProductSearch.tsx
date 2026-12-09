@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import AddToCart from "@/components/Cart";
 import useWishlistStore from "@/lib/wishlistStore";
@@ -11,6 +12,7 @@ export type ProductItem = {
   price: number;
   category: string;
   description: string;
+  image?: string;
   stock: number;
 };
 
@@ -150,11 +152,24 @@ export default function ProductSearch({ products, initialCategory }: Props) {
               key={product.id}
               className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <div className="flex h-44 items-center justify-center bg-gradient-to-br from-blue-50 via-slate-100 to-indigo-100">
-                <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 text-3xl font-bold text-blue-700 shadow-sm">
-                  {product.name.slice(0, 1).toUpperCase()}
-                </span>
-              </div>
+              <Link
+                href={`/products/${product.id}`}
+                className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-slate-100 to-indigo-100"
+              >
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    unoptimized
+                    className="object-cover transition duration-300 hover:scale-105"
+                  />
+                ) : (
+                  <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 text-3xl font-bold text-blue-700 shadow-sm">
+                    {product.name.slice(0, 1).toUpperCase()}
+                  </span>
+                )}
+              </Link>
 
               <div className="flex flex-1 flex-col p-5">
                 <p className="w-fit rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
@@ -194,6 +209,7 @@ export default function ProductSearch({ products, initialCategory }: Props) {
                     productId={product.id}
                     productName={product.name}
                     price={product.price}
+                    image={product.image}
                     stock={product.stock}
                   />
                   <button
@@ -215,6 +231,7 @@ export default function ProductSearch({ products, initialCategory }: Props) {
                           productId: product.id,
                           productName: product.name,
                           price: product.price,
+                          image: product.image,
                         });
                       }
                     }}

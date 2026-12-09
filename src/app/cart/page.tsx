@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import useCartStore from "@/lib/cartStore";
@@ -58,37 +59,50 @@ export default function CartPage() {
                   key={item.productId}
                   className="flex flex-col gap-4 rounded-xl border bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div>
-                    <h2 className="text-lg font-semibold text-gray-900">
-                      {item.productName}
-                    </h2>
-                    <p className="mt-1 text-gray-600">
-                      Price: ₹{item.price.toLocaleString("en-IN")}
-                    </p>
-                    <div className="mt-2 flex items-center gap-3">
-                      <span className="text-gray-600">Quantity:</span>
-                      <button
-                        type="button"
-                        onClick={() => decreaseQuantity(item.productId)}
-                        aria-label={`Decrease ${item.productName} quantity`}
-                        className="rounded border px-3 py-1 text-gray-700 hover:bg-gray-100"
-                      >
-                        -
-                      </button>
-                      <span>{item.quantity}</span>
-                      <button
-                        type="button"
-                        onClick={() => increaseQuantity(item.productId)}
-                        aria-label={`Increase ${item.productName} quantity`}
-                        className="rounded border px-3 py-1 text-gray-700 hover:bg-gray-100"
-                      >
-                        +
-                      </button>
+                  <div className="flex items-start gap-4">
+                    {item.image && (
+                      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                        <Image
+                          src={item.image}
+                          alt={item.productName}
+                          fill
+                          unoptimized
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <h2 className="text-lg font-semibold text-gray-900">
+                        {item.productName}
+                      </h2>
+                      <p className="mt-1 text-gray-600">
+                        Price: ₹{item.price.toLocaleString("en-IN")}
+                      </p>
+                      <div className="mt-2 flex items-center gap-3">
+                        <span className="text-gray-600">Quantity:</span>
+                        <button
+                          type="button"
+                          onClick={() => decreaseQuantity(item.productId)}
+                          aria-label={`Decrease ${item.productName} quantity`}
+                          className="rounded border px-3 py-1 text-gray-700 hover:bg-gray-100"
+                        >
+                          -
+                        </button>
+                        <span>{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => increaseQuantity(item.productId)}
+                          aria-label={`Increase ${item.productName} quantity`}
+                          className="rounded border px-3 py-1 text-gray-700 hover:bg-gray-100"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <p className="mt-1 font-medium text-gray-900">
+                        Subtotal: ₹
+                        {(item.price * item.quantity).toLocaleString("en-IN")}
+                      </p>
                     </div>
-                    <p className="mt-1 font-medium text-gray-900">
-                      Subtotal: ₹
-                      {(item.price * item.quantity).toLocaleString("en-IN")}
-                    </p>
                   </div>
 
                   <button
